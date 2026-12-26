@@ -22,7 +22,8 @@ enum layers{
     MAC_FN,
     WIN_BASE,
     WIN_FN,
-    MOD
+    MOD,
+    GAME
 };
 
 enum {
@@ -79,7 +80,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LCTL,                KC_LOPT,  KC_LCMD,                                KC_SPC,                                 KC_RALT,  MO(MAC_FN), KC_RCTL, KC_LEFT,  KC_DOWN,  KC_RGHT),
 
     [MAC_FN] = LAYOUT_75_ansi(
-        _______,  KC_BRID,  KC_BRIU,  KC_MCTL,  KC_LPAD,  RM_VALD,  RM_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,   KC_VOLU,   _______,  _______,  RM_TOGG,
+        _______,  KC_BRID,  KC_BRIU,  KC_MCTL,  KC_LPAD,  RM_VALD,  RM_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,   KC_VOLU,   TG(GAME), _______,  RM_TOGG,
         _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,            _______,
         RM_TOGG,  RM_NEXT,  RM_VALU,  RM_HUEU,  RM_SATU,  RM_SPDU,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,            _______,
         _______,  RM_PREV,  RM_VALD,  RM_HUED,  RM_SATD,  RM_SPDD,  _______,  _______,  _______,  _______,  _______,  _______,             QK_BOOT,            _______,
@@ -109,9 +110,30 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,        HYPR(KC_A),     HYPR(KC_S),     LCTL(KC_D),     HYPR(KC_F),     HYPR(KC_G),     KC_LEFT,        KC_DOWN,        KC_UP,          KC_RGHT,        KC_PGDN,        HYPR(KC_QUOT),  HYPR(KC_ENT),   _______,
         _______,        LCTL(KC_Z),     LCTL(KC_X),     LCTL(KC_C),     LCTL(KC_V),     LCTL(KC_B),     LALT(KC_BSPC),  KC_BSPC,        KC_DEL,         LALT(KC_DEL),   HYPR(KC_SLSH),  _______,        HYPR(KC_UP),    _______,
         KC_LCTL,        KC_LOPT,        KC_LCMD,        HYPR(KC_SPC),   KC_RALT,        MO(MAC_FN),     KC_RCTL,        HYPR(KC_LEFT),  HYPR(KC_DOWN),  HYPR(KC_RGHT)),
+
+    // Plain keys for games: no tap dance, no Space Cadet, no MOD layer.
+    // Every other key falls through to MAC_BASE, and Fn still reaches MAC_FN.
+    // Fn+F13 toggles this layer.
+    [GAME] = LAYOUT_75_ansi(
+        KC_ESC,   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______,
+        KC_GRV,   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,            _______,
+        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,            _______,
+        KC_CAPS,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,             _______,            _______,
+        KC_LSFT,            _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,             KC_RSFT,  _______,  _______,
+        _______,  _______,  _______,                                _______,                                _______,  _______,   _______,  _______,  _______,  _______),
 };
 
 // clang-format on
+
+#ifdef RGB_MATRIX_ENABLE
+// Esc glows red while the GAME layer is on. LED 0 is Esc.
+bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
+    if (layer_state_is(GAME)) {
+        RGB_MATRIX_INDICATOR_SET_COLOR(0, 255, 0, 0);
+    }
+    return true;
+}
+#endif
 
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {

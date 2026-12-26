@@ -31,6 +31,13 @@ Hyper is Cmd+Ctrl+Opt+Shift. The Keychron sends the left-side modifiers. Karabin
 - Grave double tap: `~`.
 - Key after Space: Right Opt. The MacBook remaps Right Cmd to Right Opt.
 
+## GAME layer (Keychron only)
+
+- `Fn+F13` (the key after F12) toggles the layer. Esc glows red while it is on.
+- Esc, grave, Caps, and both Shifts send plain keys. No tap dance, no Space Cadet, no `MOD` layer.
+- All other keys stay as on `MAC_BASE`. `Fn` still works.
+- Use it for games, for example GeForce NOW. The OS switch is broken, so the layer replaces the Windows mode for games.
+
 ## Exceptions
 
 - Esc double tap sends Caps Lock on the Keychron only. Karabiner cannot undo the first Esc.
@@ -42,8 +49,8 @@ Hyper is Cmd+Ctrl+Opt+Shift. The Keychron sends the left-side modifiers. Karabin
 ## Build and flash
 
 1. `./build.sh` copies the keymap into `~/code/qmk_firmware` and builds in Docker. The result is `~/code/qmk_firmware/keychron_s1_ansi_rgb_leukanos.bin`.
-2. Unplug the keyboard. Hold Esc and plug it in. The keyboard enters the bootloader.
-3. Flash the `.bin` with QMK Toolbox or `dfu-util`.
+2. Press `Fn+Enter` (`QK_BOOT`). The keyboard enters the STM32 DFU bootloader. Fallback: unplug the keyboard, hold Esc, and plug it in.
+3. Flash the `.bin` with QMK Toolbox or `dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D keychron_s1_ansi_rgb_leukanos.bin`.
 
 The S1 rgb variant has PID `0x0410`. The white variant has PID `0x0411` and needs its own Karabiner ignore entry.
 
@@ -63,3 +70,4 @@ Run on the Keychron and on the MacBook. Use Karabiner EventViewer to see the key
 - Grave double tap gives `~`. A single tap gives a grave.
 - The key after Space sends Option.
 - Keychron only: Esc double tap toggles Caps Lock. `Fn+F3` and `Fn+F4` work.
+- Keychron only: `Fn+F13` turns on GAME and Esc glows red. Esc, grave, Caps, and Shift taps send plain keys. `Fn+F13` again turns it off.
